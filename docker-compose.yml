@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: tienda-mysql
+    environment:
+      MYSQL_DATABASE: tienda
+      MYSQL_USER: tienda
+      MYSQL_PASSWORD: tienda1234
+      MYSQL_ROOT_PASSWORD: root1234
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: tienda-phpmyadmin
+    environment:
+      PMA_HOST: mysql
+    ports:
+      - "8090:80"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
